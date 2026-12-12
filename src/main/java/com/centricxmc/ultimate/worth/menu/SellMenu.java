@@ -75,7 +75,7 @@ public final class SellMenu implements InventoryHolder {
             finished = true;
             giveBack(p, takeInput());
             plugin.sounds().play(p, "menu-click");
-            Bukkit.getScheduler().runTask(plugin, p::closeInventory);
+            Bukkit.getScheduler().runTask(plugin, () -> p.closeInventory());
         } else if (slot == CONFIRM_SLOT && plugin.worth().settings().mode() == SellSettings.Mode.CONFIRM) {
             confirm(p);
         }
@@ -104,7 +104,7 @@ public final class SellMenu implements InventoryHolder {
             return; // nothing sellable: the menu stays open
         }
         finished = true;
-        Bukkit.getScheduler().runTask(plugin, p::closeInventory);
+        Bukkit.getScheduler().runTask(plugin, () -> p.closeInventory());
     }
 
     /**
