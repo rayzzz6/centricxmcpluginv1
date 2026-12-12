@@ -1,0 +1,33 @@
+# ==========================================================================
+#  CentricXMC - database.yml
+#  Changing the storage type or connection needs a full server restart (/centricxmc reload
+#  will NOT reconnect the database). All queries run off the main thread.
+# ==========================================================================
+
+# sqlite (default, no setup) or mysql
+type: sqlite
+
+# Prefix for every table the plugin creates. Lowercase letters, digits and underscores only.
+table-prefix: cxmc_
+
+sqlite:
+  # File inside plugins/CentricXMC/
+  file: data.db
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  database: centricxmc
+  username: root
+  password: ""
+  # Extra JDBC properties appended to the connection URL.
+  properties:
+    useSSL: "false"
+    characterEncoding: "utf8"
+    serverTimezone: "UTC"
+    allowPublicKeyRetrieval: "true"
+
+migrations:
+  # SQLite only: copy the database file to plugins/CentricXMC/backups/ before applying
+  # a schema update to an existing database.
+  backup-before-migration: true

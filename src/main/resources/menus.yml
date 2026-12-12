@@ -1,0 +1,185 @@
+# ==========================================================================
+#  CentricXMC - menus.yml
+#  Look and layout of the shop menus. Titles/names/lore use MiniMessage:
+#  https://docs.advntr.dev/minimessage/format.html
+#  Placeholders are written {like_this}.
+# ==========================================================================
+
+# Used to fill empty slots (set material: AIR to disable).
+filler:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+
+buttons:
+  close:
+    material: BARRIER
+    name: "<red>Close"
+    lore: []
+  back:
+    material: ARROW
+    name: "<yellow>Back"
+    lore: ["<gray>Return to the previous menu."]
+  previous-page:
+    material: SPECTRAL_ARROW
+    name: "<yellow>Previous page"
+    lore: ["<gray>Page {page} of {pages}"]
+  next-page:
+    material: SPECTRAL_ARROW
+    name: "<yellow>Next page"
+    lore: ["<gray>Page {page} of {pages}"]
+
+shop-main:
+  title: "<dark_gray>CentricXMC Shop"
+  size: 27
+  close-slot: 22
+  # Shown when a category is hidden/locked for the player. Just text in the lore.
+  locked-lore: "<red>You do not have access to this category."
+
+shop-category:
+  # Size comes from shop.yml (category menu.size). These slots are in the LAST row;
+  # they are given as offsets 0-8 within that row.
+  previous-page-offset: 0
+  back-offset: 4
+  next-page-offset: 8
+  info:
+    # Lore lines appended to every purchasable item. Lines whose placeholder is not
+    # available (e.g. sell price on a buy-only item) are skipped.
+    buy-line: "<gray>Left-click: <green>buy <gray>(<white>{buy}</white> each)"
+    sell-line: "<gray>Right-click: <gold>sell <gray>(<white>{sell}</white> each)"
+    locked-line: "<red>Requires permission."
+    max-line: "<dark_gray>Max per purchase: {max}"
+
+shop-quantity:
+  title-buy: "<dark_gray>Buy » <white>{item}"
+  title-sell: "<dark_gray>Sell » <white>{item}"
+  size: 45
+  preview-slot: 13
+  # Each button changes the amount by delta (negative = less). Amount stays within limits.
+  adjust-buttons:
+    - { slot: 18, delta: -64, material: RED_STAINED_GLASS_PANE,    name: "<red>-64" }
+    - { slot: 19, delta: -10, material: RED_STAINED_GLASS_PANE,    name: "<red>-10" }
+    - { slot: 20, delta: -1,  material: RED_STAINED_GLASS_PANE,    name: "<red>-1" }
+    - { slot: 24, delta: 1,   material: LIME_STAINED_GLASS_PANE,   name: "<green>+1" }
+    - { slot: 25, delta: 10,  material: LIME_STAINED_GLASS_PANE,   name: "<green>+10" }
+    - { slot: 26, delta: 64,  material: LIME_STAINED_GLASS_PANE,   name: "<green>+64" }
+  info-slot: 22
+  info-material: PAPER
+  info-name-buy: "<white>Buying <yellow>{amount}x"
+  info-name-sell: "<white>Selling <yellow>{amount}x"
+  info-lore-buy:
+    - "<gray>Total price: <green>{total}"
+    - "<gray>Your balance: <white>{balance}"
+  info-lore-sell:
+    - "<gray>Total payout: <gold>{total}"
+    - "<gray>You have: <white>{owned}x"
+  max-slot: 31
+  max-button:
+    material: GOLD_BLOCK
+    name-buy: "<gold>Maximum"
+    name-sell: "<gold>Sell everything"
+    lore-buy: ["<gray>Set to the largest amount allowed."]
+    lore-sell: ["<gray>Set to all matching items you carry."]
+  confirm-slot: 40
+  confirm:
+    material: LIME_CONCRETE
+    name-buy: "<green><bold>Confirm purchase"
+    name-sell: "<green><bold>Confirm sale"
+    lore: ["<gray>Click to complete."]
+  cancel-slot: 36
+  cancel:
+    material: RED_CONCRETE
+    name: "<red>Cancel"
+    lore: ["<gray>Return without paying."]
+
+# ---------------------------------------------------------------- worth / sell menus
+worth-browser:
+  title: "<dark_gray>Item Prices <gray>({page}/{pages})"
+  all-categories: "All items"
+  entry-lore:
+    - "<gray>Category: <white>{category}"
+    - "<gray>Base price: <green>{base}"
+    - "<gray>You get: <green>{price} <dark_gray>({multiplier}x)"
+    - "<gray>Stack of {stack_size}: <green>{stack_price}"
+    - ""
+    - "<yellow>Click to send the price in chat"
+  category-button:
+    material: COMPASS
+    name: "<yellow>Category: <white>{category}"
+    lore: ["<gray>Left click: next category", "<gray>Right click: previous"]
+  sort-button:
+    material: HOPPER
+    name: "<yellow>Sort: <white>{sort}"
+    lore: ["<gray>Click to change the order."]
+  sort-names:
+    category: "Category"
+    price-high: "Price (high to low)"
+    price-low: "Price (low to high)"
+    name: "Name"
+
+sell-menu:
+  title: "<dark_gray>Place items here to sell"
+  info-confirm:
+    material: PAPER
+    name: "<yellow>How it works"
+    lore: ["<gray>Put sellable items in the top rows,", "<gray>then press <green>Confirm<gray>.", "<gray>Closing the menu returns your items."]
+  info-close:
+    material: PAPER
+    name: "<yellow>How it works"
+    lore: ["<gray>Put sellable items in the top rows.", "<gray>They are sold when you <white>close<gray> this menu."]
+  confirm:
+    material: LIME_CONCRETE
+    name: "<green>Confirm sell"
+    lore: ["<gray>Sell everything in the menu."]
+  cancel:
+    material: RED_CONCRETE
+    name: "<red>Cancel"
+    lore: ["<gray>Return your items and close."]
+
+sell-history:
+  title: "<dark_gray>Sell history: {player} <gray>({page}/{pages})"
+  entry:
+    name: "<aqua>{item} <gray>x{amount}"
+    lore:
+      - "<gray>Date: <white>{date}"
+      - "<gray>Price each: <white>{unit} <dark_gray>({multiplier}x)"
+      - "<gray>Total: <green>{total}"
+      - "<gray>Via: <white>{source}"
+
+sell-progress:
+  title-multiplier: "<dark_gray>Sell multipliers"
+  title-progress: "<dark_gray>Sell progress"
+  no-rank: "none"
+  name: "<gold>{category}"
+  lore-multiplier:
+    - "<gray>Your multiplier: <green>{multiplier}x"
+    - "<gray>Rank: <white>{rank} <dark_gray>({rank_multiplier}x)"
+    - "<gray>Progress bonus: <white>+{bonus}"
+  lore-progress:
+    - "<gray>Earned here: <green>{earned}"
+    - "<gray>Multiplier: <green>{multiplier}x"
+    - "<gray>Next tier at <white>{next_target}<gray> (+{next_bonus})"
+    - "<gray>Remaining: <white>{remaining}"
+    - "{bar} <gray>{percent}%"
+  lore-progress-maxed:
+    - "<gray>Earned here: <green>{earned}"
+    - "<gray>Multiplier: <green>{multiplier}x"
+    - "<gold>Highest tier reached!"
+  lore-progress-disabled:
+    - "<gray>Sell progress is disabled."
+    - "<gray>Multiplier: <green>{multiplier}x"
+
+sell-all-confirm:
+  title: "<dark_gray>Sell everything?"
+  summary:
+    name: "<yellow>You will sell"
+    lore-header: ["<gray>{items} items, {types} types", "<gray>Total: <green>{total}", ""]
+    line: "<white>{item} <gray>x{amount} <dark_gray>- <green>{total}"
+    more-line: "<gray>...and {more} more"
+  confirm:
+    material: LIME_CONCRETE
+    name: "<green>Confirm"
+    lore: ["<gray>Sell for <green>{total}"]
+  cancel:
+    material: RED_CONCRETE
+    name: "<red>Cancel"
+    lore: []

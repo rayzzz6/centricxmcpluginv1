@@ -1,0 +1,102 @@
+# ==========================================================================
+#  CentricXMC - messages.yml
+#  MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+#  <prefix> inserts the prefix below. Placeholders are written <like_this>.
+# ==========================================================================
+prefix: "<gradient:#ff8a00:#ffd000><bold>CentricXMC</bold></gradient> <dark_gray>»</dark_gray> "
+
+general:
+  no-permission: "<prefix><red>You do not have permission to do that."
+  players-only: "<prefix><red>This command can only be used by a player."
+  player-not-found: "<prefix><red>Player <white><player></white> was not found."
+  invalid-amount: "<prefix><red>Invalid amount. Examples: <white>100</white>, <white>2.5k</white>, <white>1m</white>."
+  database-error: "<prefix><red>A database problem occurred. Please try again shortly."
+  economy-unavailable: "<prefix><red>Your account is not loaded. Please rejoin or contact an admin."
+  login-refused: "<red>CentricXMC could not load your account.\n<gray>Please try again in a moment."
+  usage: "<prefix><red>Usage: <white><usage>"
+
+economy:
+  balance-self: "<prefix><gray>Your balance: <green><balance>"
+  balance-other: "<prefix><white><player></white><gray>'s balance: <green><balance>"
+  pay-usage: "<prefix><red>Usage: <white>/pay \\<player> \\<amount>"
+  pay-self: "<prefix><red>You cannot pay yourself."
+  pay-too-small: "<prefix><red>The minimum payment is <white><minimum></white>."
+  pay-cooldown: "<prefix><red>Please wait <white><seconds>s</white> before paying again."
+  pay-insufficient: "<prefix><red>You do not have enough money. Your balance: <white><balance></white>."
+  pay-limit: "<prefix><red><player> cannot hold that much money."
+  pay-sent: "<prefix><gray>You paid <white><player></white> <green><amount></green>."
+  pay-received: "<prefix><white><player></white> <gray>paid you <green><amount></green>."
+  baltop-header: "<gradient:#ff8a00:#ffd000><bold>Richest players</bold></gradient> <gray>(page <page>/<pages>)"
+  baltop-line: "<gray><rank>. <white><player></white> <dark_gray>-</dark_gray> <green><balance>"
+  baltop-empty: "<prefix><gray>No accounts yet."
+  history-header: "<prefix><gray>Recent transactions for <white><player></white> <dark_gray>(page <page>)"
+  history-line: "<dark_gray>#<id></dark_gray> <gray><date> <white><type></white> <green><amount></green> <dark_gray><note>"
+  history-empty: "<prefix><gray>No transactions found."
+  admin-give: "<prefix><gray>Gave <green><amount></green> to <white><player></white>. New balance: <white><balance></white>."
+  admin-take: "<prefix><gray>Took <green><amount></green> from <white><player></white>. New balance: <white><balance></white>."
+  admin-set: "<prefix><gray>Set <white><player></white>'s balance to <green><balance></green>."
+  admin-take-insufficient: "<prefix><red><player> only has <white><balance></white>."
+  admin-limit: "<prefix><red>That would exceed the maximum balance."
+  stats: "<prefix><gray>Accounts: <white><accounts></white> <dark_gray>|</dark_gray> <gray>Money in circulation: <green><total></green> <dark_gray>|</dark_gray> <gray>Ledger entries: <white><transactions></white>"
+  money-usage: "<prefix><red>Usage: <white>/money [give|take|set \\<player> \\<amount> | history [player] [page] | stats]"
+
+shop:
+  no-categories: "<prefix><red>The shop is empty."
+  category-no-permission: "<prefix><red>You do not have access to this category."
+  item-no-permission: "<prefix><red>You do not have access to this item."
+  item-not-for-sale: "<prefix><red>This item cannot be bought."
+  item-not-sellable: "<prefix><red>This item cannot be sold."
+  busy: "<prefix><red>Please wait, your previous shop action is still processing."
+  no-space: "<prefix><red>Not enough inventory space for <white><amount>x <item></white>."
+  not-enough-items: "<prefix><red>You do not carry <white><amount>x <item></white> (plain, unmodified items only)."
+  not-enough-money: "<prefix><red>You need <white><price></white> but only have <white><balance></white>."
+  bought: "<prefix><gray>Bought <white><amount>x <item></white> for <green><price></green>."
+  sold: "<prefix><gray>Sold <white><amount>x <item></white> for <green><price></green>."
+  refunded: "<prefix><yellow>Your purchase could not be delivered; <green><price></green> was refunded."
+  balance-limit: "<prefix><red>You cannot hold that much money. Sale cancelled, items returned."
+  edit-usage: "<prefix><red>Usage: <white>/shopedit \\<category> \\<item> \\<buy-price|sell-price|sell-enabled|max-purchase|enabled|permission> \\<value>"
+  edit-unknown: "<prefix><red>Unknown category or item. Use tab completion."
+  edit-done: "<prefix><gray>Updated <white><category>/<item></white>: <white><field></white> = <green><value></green>."
+  edit-invalid: "<prefix><red>Invalid value for <white><field></white>."
+
+admin:
+  reload-ok: "<prefix><green>Configuration reloaded. <gray>(Database settings need a restart.)"
+  reload-failed: "<prefix><red>Reload failed, previous settings kept: <white><error>"
+  reload-warnings: "<prefix><yellow>Reload finished with <white><count></white> warning(s); see console."
+  status-header: "<prefix><gray>CentricXMC <white><version></white>"
+  status-db: "<gray>Database: <white><type></white> <dark_gray>|</dark_gray> <gray>state: <state> <dark_gray>|</dark_gray> <gray>latency: <white><ping>ms</white> <dark_gray>|</dark_gray> <gray>schema: <white>v<schema></white>"
+  status-cache: "<gray>Cached accounts: <white><accounts></white> <dark_gray>|</dark_gray> <gray>Shop categories: <white><categories></white> <dark_gray>|</dark_gray> <gray>Shop items: <white><items></white>"
+  usage: "<prefix><red>Usage: <white>/centricxmc \\<reload|status|debug>"
+
+spawn:
+  teleported: "<prefix><gray>Welcome to spawn!"
+  set: "<prefix><green>Spawn point saved at your position."
+  no-world: "<prefix><red>The spawn world is not available. Please tell an admin."
+  protected: "<prefix><red>You cannot build at spawn."
+
+sell:
+  no-prices: "<prefix><red>No sellable items are configured (worth.yml)."
+  not-ready: "<prefix><yellow>Your sell data is still loading. Please try again in a moment."
+  nothing: "<prefix><red>You have nothing sellable."
+  busy: "<prefix><red>Please wait, your previous sale is still being processed."
+  hand-nothing: "<prefix><red>Hold a plain, sellable item in your hand."
+  hand-all-disabled: "<prefix><red>/sellhand all is disabled."
+  not-sellable: "<prefix><red><item> cannot be sold."
+  not-enough: "<prefix><red>You do not have <white><amount>x <item></white>."
+  menu-returned: "<prefix><gray><count> stack(s) could not be sold and were returned to you."
+  history-empty: "<prefix><gray>No sales found for <white><player></white>."
+  sold: "<prefix><gray>Sold <white><items></white> items (<types> types) for <green><total></green> <dark_gray>(<multiplier>)"
+
+worth:
+  line: "<prefix><white><item></white><gray>: <green><price></green> each <dark_gray>(base <base>, <multiplier>x)"
+  stack: "<prefix><gray>Your <white><amount></white> items are worth <green><total></green>."
+  unknown-item: "<prefix><red>Unknown item <white><item></white>."
+  not-sellable: "<prefix><red><item> cannot be sold."
+
+topsell:
+  empty: "<prefix><gray>No sales recorded yet."
+  header-sellers: "<gradient:#ff8a00:#ffd000><bold>Top sellers</bold></gradient>"
+  header-items: "<gradient:#ff8a00:#ffd000><bold>Top sold items</bold></gradient>"
+  line-seller: "<gray><rank>. <white><player></white> <dark_gray>-</dark_gray> <green><earned></green> <dark_gray>(<items> items)"
+  line-item: "<gray><rank>. <white><item></white> <dark_gray>-</dark_gray> <green><earned></green> <dark_gray>(<items> items)"
+  stats: "<prefix><gray>Sales: <white><sales></white> <dark_gray>|</dark_gray> <gray>Items: <white><items></white> <dark_gray>|</dark_gray> <gray>Paid out: <green><earned></green>"

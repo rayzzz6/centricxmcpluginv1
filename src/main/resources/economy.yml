@@ -1,0 +1,34 @@
+# ==========================================================================
+#  CentricXMC - economy.yml
+#  Money is stored in hundredths internally (no floating point errors).
+# ==========================================================================
+
+currency:
+  symbol: "$"
+  # true  -> $1.25K, $3.4M     false -> $1,250 / $3,400,000
+  compact-format: true
+
+# Balance new players start with.
+starting-balance: 1000
+
+# Nobody can hold more than this. Deposits above it are rejected.
+max-balance: 1000000000000
+
+pay:
+  # Smallest amount /pay accepts.
+  minimum: 1
+  # Seconds a player must wait between payments (0 = off).
+  cooldown-seconds: 3
+
+leaderboard:
+  # /baltop results are cached this long (seconds) to spare the database.
+  cache-seconds: 30
+  page-size: 10
+
+history:
+  page-size: 8
+
+# What to do if the database cannot load a joining player's account.
+# true  = refuse the login with a message (safest: nobody plays with a wrong balance)
+# false = let them in, but economy features fail for them until the database recovers
+kick-if-account-unavailable: true

@@ -1,0 +1,88 @@
+# ==========================================================================
+#  CentricXMC - sell.yml
+#  Rules for /sell, /sellhand, /sellall, sell multipliers, progress and history.
+#  Item values are in worth.yml. Reload with /centricxmc reload.
+# ==========================================================================
+
+# How the /sell menu pays out
+#   confirm : put items in, press the Confirm button. Closing the menu gives everything back.
+#   close   : everything inside is sold the moment the menu is closed.
+mode: confirm
+
+sell-all:
+  # Ask for confirmation (a menu showing the total) before /sellall pays out.
+  confirm: true
+  # false = the hotbar (slots 1-9) is left alone by /sellall
+  include-hotbar: true
+  # Materials /sellall must never touch, even though they have a worth value.
+  excluded-materials: []
+
+sell-hand:
+  # Allow "/sellhand all" to sell every matching item in the inventory, not only the stack in hand.
+  allow-all-argument: true
+
+# --------------------------------------------------------------------------
+#  Sell multipliers
+#    final multiplier = default or the HIGHEST granted rank, plus the progress bonus of the item's category
+#    (never above "max"). Ranks do not stack with each other.
+#  Grant a rank with your permissions plugin, e.g.  centricxmc.sell.multiplier.vip
+#  (these permissions are false by default, nobody has them until you give them).
+# --------------------------------------------------------------------------
+multipliers:
+  default: 1.0
+  max: 5.0
+  ranks:
+    vip:
+      permission: centricxmc.sell.multiplier.vip
+      multiplier: 1.10
+    mvp:
+      permission: centricxmc.sell.multiplier.mvp
+      multiplier: 1.20
+    pvp:
+      permission: centricxmc.sell.multiplier.pvp
+      multiplier: 1.15
+    immortal:
+      permission: centricxmc.sell.multiplier.immortal
+      multiplier: 1.35
+
+# --------------------------------------------------------------------------
+#  Sell progress: the more money a player has earned by selling items of ONE category, the higher the bonus
+#  for that category. "earned" is lifetime money from /sell /sellhand /sellall (base price x multiplier).
+#  "bonus" is ADDED to the multiplier (0.05 = +5%).
+#  Override the tiers of one category under "categories" (key = category id from worth.yml).
+# --------------------------------------------------------------------------
+progress:
+  enabled: true
+  tiers:
+    - { earned: 2500,    bonus: 0.02 }
+    - { earned: 10000,   bonus: 0.05 }
+    - { earned: 50000,   bonus: 0.08 }
+    - { earned: 250000,  bonus: 0.12 }
+    - { earned: 1000000, bonus: 0.20 }
+  categories: {}
+  #  Example: ores climb faster
+  #  categories:
+  #    ores:
+  #      tiers:
+  #        - { earned: 5000, bonus: 0.05 }
+  #        - { earned: 100000, bonus: 0.15 }
+
+# --------------------------------------------------------------------------
+#  Shop vs worth
+#    The shop has its own sell-price (shop.yml). This decides what happens when it differs from worth.yml:
+#      warn      : only report differences in the console on load/reload (default; nothing is changed)
+#      use-worth : the shop sells items for the worth.yml price (base, without multipliers).
+#                  Edits to a sell-price with /shopedit are then overridden on the next reload.
+# --------------------------------------------------------------------------
+shop-sync: warn
+
+# --------------------------------------------------------------------------
+#  Menus and history
+# --------------------------------------------------------------------------
+history:
+  # Entries per page in /sellhistory (menu shows up to 45)
+  page-size: 45
+
+top:
+  # How many players /topsell shows
+  entries: 10

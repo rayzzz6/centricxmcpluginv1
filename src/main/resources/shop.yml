@@ -1,0 +1,1041 @@
+# ==========================================================================
+#  CentricXMC - shop.yml
+#  Every shop category, item and price lives here. Nothing is hard-coded in Java.
+#  Reload with /centricxmc reload (invalid entries are skipped and reported in console).
+#
+#  Prices are in whole currency units (up to 2 decimals), e.g. 2.5
+#
+#  Category options
+#    enabled       true/false - hide a whole category
+#    display-name  name of the icon in the main shop (MiniMessage format)
+#    material      icon material in the main shop
+#    slot          slot of the icon in the main shop menu (0-based)
+#    lore          lines under the icon name
+#    permission    optional permission needed to open the category ("" = everyone)
+#    menu.title    title of the category menu
+#    menu.size     9..54, multiple of 9. The LAST ROW is reserved for navigation buttons.
+#
+#  Item options
+#    material       Bukkit Material name (see https://jd.papermc.io/paper/org/bukkit/Material.html)
+#    display-name   optional custom name shown in the menu ("" = normal item name)
+#    lore           optional extra lines shown in the menu
+#    slot           slot in the category menu (not in the bottom row)
+#    page           menu page (default 1). Use page: 2 when a page is full.
+#    buy-price      price per item; 0 or missing = cannot be bought
+#    sell-enabled   true/false - can players sell this item back
+#    sell-price     payout per item when selling
+#    max-purchase   max amount per purchase (default: settings.default-max-purchase)
+#    permission     optional permission needed for this item ("" = everyone)
+#    enabled        true/false
+# ==========================================================================
+
+settings:
+  default-max-purchase: 2304     # 36 stacks
+  # Items you sell must be plain items (no custom name/enchantments/damage).
+
+categories:
+
+  # -------------------------------------------------------------- BLOCKS
+  blocks:
+    enabled: true
+    display-name: "<gold>Building Blocks"
+    material: STONE_BRICKS
+    slot: 11
+    lore:
+      - "<gray>Stone, wood, glass and more."
+      - ""
+      - "<yellow>Click to browse"
+    permission: ""
+    menu:
+      title: "<dark_gray>Shop » <gold>Building Blocks"
+      size: 54
+    items:
+      stone:
+        material: STONE
+        display-name: ""
+        lore: []
+        slot: 10
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      cobblestone:
+        material: COBBLESTONE
+        display-name: ""
+        lore: []
+        slot: 11
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      oak-log:
+        material: OAK_LOG
+        display-name: ""
+        lore: []
+        slot: 12
+        page: 1
+        buy-price: 6
+        sell-enabled: true
+        sell-price: 1.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      oak-planks:
+        material: OAK_PLANKS
+        display-name: ""
+        lore: []
+        slot: 13
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      glass:
+        material: GLASS
+        display-name: ""
+        lore: []
+        slot: 14
+        page: 1
+        buy-price: 5
+        sell-enabled: true
+        sell-price: 1.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      sand:
+        material: SAND
+        display-name: ""
+        lore: []
+        slot: 15
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      gravel:
+        material: GRAVEL
+        display-name: ""
+        lore: []
+        slot: 16
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      dirt:
+        material: DIRT
+        display-name: ""
+        lore: []
+        slot: 19
+        page: 1
+        buy-price: 1
+        sell-enabled: true
+        sell-price: 0.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      bricks:
+        material: BRICKS
+        display-name: ""
+        lore: []
+        slot: 20
+        page: 1
+        buy-price: 12
+        sell-enabled: true
+        sell-price: 3
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      stone-bricks:
+        material: STONE_BRICKS
+        display-name: ""
+        lore: []
+        slot: 21
+        page: 1
+        buy-price: 6
+        sell-enabled: true
+        sell-price: 1.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      quartz-block:
+        material: QUARTZ_BLOCK
+        display-name: ""
+        lore: []
+        slot: 22
+        page: 1
+        buy-price: 30
+        sell-enabled: true
+        sell-price: 7.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      white-wool:
+        material: WHITE_WOOL
+        display-name: ""
+        lore: []
+        slot: 23
+        page: 1
+        buy-price: 8
+        sell-enabled: true
+        sell-price: 2
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      terracotta:
+        material: TERRACOTTA
+        display-name: ""
+        lore: []
+        slot: 24
+        page: 1
+        buy-price: 10
+        sell-enabled: true
+        sell-price: 2.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      deepslate:
+        material: DEEPSLATE
+        display-name: ""
+        lore: []
+        slot: 25
+        page: 1
+        buy-price: 5
+        sell-enabled: true
+        sell-price: 1.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+
+  # -------------------------------------------------------------- FOOD
+  food:
+    enabled: true
+    display-name: "<green>Food"
+    material: COOKED_BEEF
+    slot: 12
+    lore:
+      - "<gray>Keep your hunger bar full."
+      - ""
+      - "<yellow>Click to browse"
+    permission: ""
+    menu:
+      title: "<dark_gray>Shop » <green>Food"
+      size: 54
+    items:
+      bread:
+        material: BREAD
+        display-name: ""
+        lore: []
+        slot: 10
+        page: 1
+        buy-price: 6
+        sell-enabled: true
+        sell-price: 1.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      cooked-beef:
+        material: COOKED_BEEF
+        display-name: ""
+        lore: []
+        slot: 11
+        page: 1
+        buy-price: 12
+        sell-enabled: true
+        sell-price: 3
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      cooked-porkchop:
+        material: COOKED_PORKCHOP
+        display-name: ""
+        lore: []
+        slot: 12
+        page: 1
+        buy-price: 12
+        sell-enabled: true
+        sell-price: 3
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      baked-potato:
+        material: BAKED_POTATO
+        display-name: ""
+        lore: []
+        slot: 13
+        page: 1
+        buy-price: 5
+        sell-enabled: true
+        sell-price: 1.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      golden-carrot:
+        material: GOLDEN_CARROT
+        display-name: ""
+        lore: []
+        slot: 14
+        page: 1
+        buy-price: 25
+        sell-enabled: true
+        sell-price: 6
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      apple:
+        material: APPLE
+        display-name: ""
+        lore: []
+        slot: 15
+        page: 1
+        buy-price: 5
+        sell-enabled: true
+        sell-price: 1.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      pumpkin-pie:
+        material: PUMPKIN_PIE
+        display-name: ""
+        lore: []
+        slot: 16
+        page: 1
+        buy-price: 14
+        sell-enabled: true
+        sell-price: 3.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      cooked-salmon:
+        material: COOKED_SALMON
+        display-name: ""
+        lore: []
+        slot: 19
+        page: 1
+        buy-price: 10
+        sell-enabled: true
+        sell-price: 2.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+
+  # -------------------------------------------------------------- REDSTONE
+  redstone:
+    enabled: true
+    display-name: "<red>Redstone"
+    material: REDSTONE
+    slot: 13
+    lore:
+      - "<gray>Pistons, observers, hoppers, lamps"
+      - "<gray>and every redstone component."
+      - ""
+      - "<yellow>Click to browse"
+    permission: ""
+    menu:
+      title: "<dark_gray>Shop » <red>Redstone"
+      size: 54
+    items:
+      redstone-dust:
+        material: REDSTONE
+        display-name: ""
+        lore: []
+        slot: 10
+        page: 1
+        buy-price: 8
+        sell-enabled: true
+        sell-price: 2
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      redstone-block:
+        material: REDSTONE_BLOCK
+        display-name: ""
+        lore: []
+        slot: 11
+        page: 1
+        buy-price: 72
+        sell-enabled: true
+        sell-price: 18
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      redstone-torch:
+        material: REDSTONE_TORCH
+        display-name: ""
+        lore: []
+        slot: 12
+        page: 1
+        buy-price: 10
+        sell-enabled: true
+        sell-price: 2.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      repeater:
+        material: REPEATER
+        display-name: ""
+        lore: []
+        slot: 13
+        page: 1
+        buy-price: 24
+        sell-enabled: true
+        sell-price: 6
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      comparator:
+        material: COMPARATOR
+        display-name: ""
+        lore: []
+        slot: 14
+        page: 1
+        buy-price: 60
+        sell-enabled: true
+        sell-price: 15
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      observer:
+        material: OBSERVER
+        display-name: ""
+        lore: []
+        slot: 15
+        page: 1
+        buy-price: 55
+        sell-enabled: true
+        sell-price: 14
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      piston:
+        material: PISTON
+        display-name: ""
+        lore: []
+        slot: 16
+        page: 1
+        buy-price: 40
+        sell-enabled: true
+        sell-price: 10
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      sticky-piston:
+        material: STICKY_PISTON
+        display-name: ""
+        lore: []
+        slot: 19
+        page: 1
+        buy-price: 60
+        sell-enabled: true
+        sell-price: 15
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      slime-block:
+        material: SLIME_BLOCK
+        display-name: ""
+        lore: []
+        slot: 20
+        page: 1
+        buy-price: 90
+        sell-enabled: true
+        sell-price: 22
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      honey-block:
+        material: HONEY_BLOCK
+        display-name: ""
+        lore: []
+        slot: 21
+        page: 1
+        buy-price: 80
+        sell-enabled: true
+        sell-price: 20
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      hopper:
+        material: HOPPER
+        display-name: ""
+        lore: []
+        slot: 22
+        page: 1
+        buy-price: 45
+        sell-enabled: true
+        sell-price: 11
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      dropper:
+        material: DROPPER
+        display-name: ""
+        lore: []
+        slot: 23
+        page: 1
+        buy-price: 20
+        sell-enabled: true
+        sell-price: 5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      dispenser:
+        material: DISPENSER
+        display-name: ""
+        lore: []
+        slot: 24
+        page: 1
+        buy-price: 28
+        sell-enabled: true
+        sell-price: 7
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      redstone-lamp:
+        material: REDSTONE_LAMP
+        display-name: ""
+        lore: []
+        slot: 25
+        page: 1
+        buy-price: 30
+        sell-enabled: true
+        sell-price: 7.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      lever:
+        material: LEVER
+        display-name: ""
+        lore: []
+        slot: 28
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      stone-button:
+        material: STONE_BUTTON
+        display-name: ""
+        lore: []
+        slot: 29
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      oak-button:
+        material: OAK_BUTTON
+        display-name: ""
+        lore: []
+        slot: 30
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      stone-pressure-plate:
+        material: STONE_PRESSURE_PLATE
+        display-name: ""
+        lore: []
+        slot: 31
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      oak-pressure-plate:
+        material: OAK_PRESSURE_PLATE
+        display-name: ""
+        lore: []
+        slot: 32
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      heavy-weighted-pressure-plate:
+        material: HEAVY_WEIGHTED_PRESSURE_PLATE
+        display-name: ""
+        lore: []
+        slot: 33
+        page: 1
+        buy-price: 20
+        sell-enabled: true
+        sell-price: 5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      light-weighted-pressure-plate:
+        material: LIGHT_WEIGHTED_PRESSURE_PLATE
+        display-name: ""
+        lore: []
+        slot: 34
+        page: 1
+        buy-price: 40
+        sell-enabled: true
+        sell-price: 10
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      target-block:
+        material: TARGET
+        display-name: ""
+        lore: []
+        slot: 37
+        page: 1
+        buy-price: 35
+        sell-enabled: true
+        sell-price: 8.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      daylight-detector:
+        material: DAYLIGHT_DETECTOR
+        display-name: ""
+        lore: []
+        slot: 38
+        page: 1
+        buy-price: 50
+        sell-enabled: true
+        sell-price: 12.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      tripwire-hook:
+        material: TRIPWIRE_HOOK
+        display-name: ""
+        lore: []
+        slot: 39
+        page: 1
+        buy-price: 12
+        sell-enabled: true
+        sell-price: 3
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      note-block:
+        material: NOTE_BLOCK
+        display-name: ""
+        lore: []
+        slot: 40
+        page: 1
+        buy-price: 20
+        sell-enabled: true
+        sell-price: 5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      powered-rail:
+        material: POWERED_RAIL
+        display-name: ""
+        lore: []
+        slot: 41
+        page: 1
+        buy-price: 60
+        sell-enabled: true
+        sell-price: 15
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      detector-rail:
+        material: DETECTOR_RAIL
+        display-name: ""
+        lore: []
+        slot: 42
+        page: 1
+        buy-price: 30
+        sell-enabled: true
+        sell-price: 7.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      activator-rail:
+        material: ACTIVATOR_RAIL
+        display-name: ""
+        lore: []
+        slot: 43
+        page: 1
+        buy-price: 30
+        sell-enabled: true
+        sell-price: 7.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      sculk-sensor:
+        material: SCULK_SENSOR
+        display-name: ""
+        lore: []
+        slot: 10
+        page: 2
+        buy-price: 120
+        sell-enabled: true
+        sell-price: 30
+        max-purchase: 64
+        permission: ""
+        enabled: true
+      lightning-rod:
+        material: LIGHTNING_ROD
+        display-name: ""
+        lore: []
+        slot: 11
+        page: 2
+        buy-price: 40
+        sell-enabled: true
+        sell-price: 10
+        max-purchase: 64
+        permission: ""
+        enabled: true
+      crafter:
+        material: CRAFTER
+        display-name: ""
+        lore: []
+        slot: 12
+        page: 2
+        buy-price: 110
+        sell-enabled: true
+        sell-price: 27.5
+        max-purchase: 64
+        permission: ""
+        enabled: true
+
+  # -------------------------------------------------------------- FARMING
+  farming:
+    enabled: true
+    display-name: "<yellow>Farming"
+    material: WHEAT
+    slot: 14
+    lore:
+      - "<gray>Seeds, crops and growth items."
+      - ""
+      - "<yellow>Click to browse"
+    permission: ""
+    menu:
+      title: "<dark_gray>Shop » <yellow>Farming"
+      size: 54
+    items:
+      wheat-seeds:
+        material: WHEAT_SEEDS
+        display-name: ""
+        lore: []
+        slot: 10
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      carrot:
+        material: CARROT
+        display-name: ""
+        lore: []
+        slot: 11
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      potato:
+        material: POTATO
+        display-name: ""
+        lore: []
+        slot: 12
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      beetroot-seeds:
+        material: BEETROOT_SEEDS
+        display-name: ""
+        lore: []
+        slot: 13
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      pumpkin-seeds:
+        material: PUMPKIN_SEEDS
+        display-name: ""
+        lore: []
+        slot: 14
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      melon-seeds:
+        material: MELON_SEEDS
+        display-name: ""
+        lore: []
+        slot: 15
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      sugar-cane:
+        material: SUGAR_CANE
+        display-name: ""
+        lore: []
+        slot: 16
+        page: 1
+        buy-price: 5
+        sell-enabled: true
+        sell-price: 1.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      bone-meal:
+        material: BONE_MEAL
+        display-name: ""
+        lore: []
+        slot: 19
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      bamboo:
+        material: BAMBOO
+        display-name: ""
+        lore: []
+        slot: 20
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      kelp:
+        material: KELP
+        display-name: ""
+        lore: []
+        slot: 21
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      cocoa-beans:
+        material: COCOA_BEANS
+        display-name: ""
+        lore: []
+        slot: 22
+        page: 1
+        buy-price: 4
+        sell-enabled: true
+        sell-price: 1
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      sweet-berries:
+        material: SWEET_BERRIES
+        display-name: ""
+        lore: []
+        slot: 23
+        page: 1
+        buy-price: 3
+        sell-enabled: true
+        sell-price: 0.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+
+  # -------------------------------------------------------------- UTILITY
+  utility:
+    enabled: true
+    display-name: "<aqua>Utility"
+    material: CRAFTING_TABLE
+    slot: 15
+    lore:
+      - "<gray>Storage, stations and tools."
+      - ""
+      - "<yellow>Click to browse"
+    permission: ""
+    menu:
+      title: "<dark_gray>Shop » <aqua>Utility"
+      size: 54
+    items:
+      torch:
+        material: TORCH
+        display-name: ""
+        lore: []
+        slot: 10
+        page: 1
+        buy-price: 2
+        sell-enabled: true
+        sell-price: 0.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      ladder:
+        material: LADDER
+        display-name: ""
+        lore: []
+        slot: 11
+        page: 1
+        buy-price: 5
+        sell-enabled: true
+        sell-price: 1.25
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      chest:
+        material: CHEST
+        display-name: ""
+        lore: []
+        slot: 12
+        page: 1
+        buy-price: 20
+        sell-enabled: true
+        sell-price: 5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      barrel:
+        material: BARREL
+        display-name: ""
+        lore: []
+        slot: 13
+        page: 1
+        buy-price: 18
+        sell-enabled: true
+        sell-price: 4.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      crafting-table:
+        material: CRAFTING_TABLE
+        display-name: ""
+        lore: []
+        slot: 14
+        page: 1
+        buy-price: 10
+        sell-enabled: true
+        sell-price: 2.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      furnace:
+        material: FURNACE
+        display-name: ""
+        lore: []
+        slot: 15
+        page: 1
+        buy-price: 15
+        sell-enabled: true
+        sell-price: 3.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      smithing-table:
+        material: SMITHING_TABLE
+        display-name: ""
+        lore: []
+        slot: 16
+        page: 1
+        buy-price: 40
+        sell-enabled: true
+        sell-price: 10
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      bucket:
+        material: BUCKET
+        display-name: ""
+        lore: []
+        slot: 19
+        page: 1
+        buy-price: 30
+        sell-enabled: true
+        sell-price: 7.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      water-bucket:
+        material: WATER_BUCKET
+        display-name: ""
+        lore: []
+        slot: 20
+        page: 1
+        buy-price: 35
+        sell-enabled: true
+        sell-price: 8.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      shears:
+        material: SHEARS
+        display-name: ""
+        lore: []
+        slot: 21
+        page: 1
+        buy-price: 30
+        sell-enabled: true
+        sell-price: 7.5
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      lead:
+        material: LEAD
+        display-name: ""
+        lore: []
+        slot: 22
+        page: 1
+        buy-price: 15
+        sell-enabled: true
+        sell-price: 3.75
+        max-purchase: 2304
+        permission: ""
+        enabled: true
+      name-tag:
+        material: NAME_TAG
+        display-name: ""
+        lore: []
+        slot: 23
+        page: 1
+        buy-price: 150
+        sell-enabled: false
+        sell-price: 0
+        max-purchase: 16
+        permission: ""
+        enabled: true

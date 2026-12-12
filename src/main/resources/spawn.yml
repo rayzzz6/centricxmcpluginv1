@@ -1,0 +1,30 @@
+# ==========================================================================
+#  CentricXMC - spawn.yml
+#  The server spawn: which world, where, and how players are sent there.
+#  /setspawn writes the position below for you.
+# ==========================================================================
+
+# Folder name of the spawn world. It must sit in the server root next to your main world folder.
+# If it is not loaded yet, CentricXMC loads it on startup.
+world: polonia
+
+# Position (centre of the main square of the Polonia Kingdom map).
+x: 12.5
+y: 25.0
+z: 19.5
+yaw: 0.0
+pitch: 0.0
+
+teleport:
+  first-join: true      # brand-new players start at spawn
+  every-join: false     # send everybody to spawn every time they log in
+  on-respawn: true      # dying sends players to spawn (unless they have a bed/respawn anchor)
+
+protection:
+  # Blocks building, breaking, bucket use and explosion damage in the spawn world
+  # for players without the permission centricxmc.spawn.build (ops have it).
+  enabled: true
+
+world-settings:
+  # Keep the spawn world calm: no hostile mobs and no hunger/damage from them.
+  peaceful: true

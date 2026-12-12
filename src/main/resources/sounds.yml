@@ -1,0 +1,14 @@
+# ==========================================================================
+#  CentricXMC - sounds.yml
+#  sound   : a Minecraft sound key, e.g. "ui.button.click" (same as /playsound)
+#  enabled : false to silence an event
+# ==========================================================================
+sounds:
+  menu-open:   { enabled: true, sound: "block.chest.open",            volume: 0.5, pitch: 1.2 }
+  menu-click:  { enabled: true, sound: "ui.button.click",             volume: 0.6, pitch: 1.0 }
+  menu-close:  { enabled: true, sound: "block.chest.close",           volume: 0.5, pitch: 1.2 }
+  menu-error:  { enabled: true, sound: "entity.villager.no",          volume: 0.7, pitch: 1.0 }
+  buy-success: { enabled: true, sound: "entity.experience_orb.pickup", volume: 0.7, pitch: 1.3 }
+  sell-success: { enabled: true, sound: "entity.player.levelup",      volume: 0.4, pitch: 1.6 }
+  pay-sent:    { enabled: true, sound: "entity.item.pickup",          volume: 0.6, pitch: 1.0 }
+  pay-received: { enabled: true, sound: "entity.experience_orb.pickup", volume: 0.7, pitch: 1.0 }

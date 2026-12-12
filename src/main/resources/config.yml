@@ -1,0 +1,15 @@
+# ==========================================================================
+#  CentricXMC - config.yml  (general settings)
+# ==========================================================================
+
+# Print extra diagnostic lines to the console (use only while troubleshooting).
+debug: false
+
+menus:
+  # Minimum milliseconds between two clicks in any CentricXMC menu by the same player.
+  # Prevents double-click duplicate purchases and click spamming.
+  click-cooldown-ms: 150
+
+shop:
+  # How often (seconds) the plugin removes cached accounts of players who are no longer online.
+  cache-sweep-seconds: 300

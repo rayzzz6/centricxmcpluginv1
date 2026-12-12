@@ -1,0 +1,177 @@
+name: CentricXMC
+version: '${version}'
+main: com.centricxmc.ultimate.CentricXMCPlugin
+# NOTE: api-version is intentionally the conservative '1.21'. Paper 26.x loads plugins declaring an
+# older API version; raise it only after testing on a real Paper 26.3 server (not yet done).
+api-version: '1.21'
+description: CentricXMC Ultimate - economy, shop and SMP systems.
+authors: [CentricXMC]
+website: https://centricxmc.gta.how
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  balance:
+    description: Show your balance or another player's balance.
+    usage: /balance [player]
+    aliases: [bal]
+  pay:
+    description: Send money to another player.
+    usage: /pay <player> <amount>
+  baltop:
+    description: Show the richest players.
+    usage: /baltop [page]
+    aliases: [balancetop]
+  money:
+    description: Money overview and economy administration.
+    usage: /money [give|take|set|history|stats]
+  shop:
+    description: Open the CentricXMC shop.
+    usage: /shop [category]
+  shopedit:
+    description: Edit shop prices and options.
+    usage: /shopedit <category> <item> <field> <value>
+  spawn:
+    description: Teleport to the server spawn.
+    usage: /spawn
+  setspawn:
+    description: Set the server spawn to your position.
+    usage: /setspawn
+  addmoney:
+    description: Give money to a player (same as /money give).
+    usage: /addmoney <player> <amount>
+  removemoney:
+    description: Take money from a player (same as /money take).
+    usage: /removemoney <player> <amount>
+  setmoney:
+    description: Set a player's balance (same as /money set).
+    usage: /setmoney <player> <amount>
+  worth:
+    description: Browse item prices or check an item's worth.
+    usage: /worth [hand|item]
+    aliases: [prices]
+  sell:
+    description: Open the sell menu.
+    usage: /sell
+  sellhand:
+    description: Sell the item in your hand.
+    usage: /sellhand [amount|all]
+  sellall:
+    description: Sell everything sellable in your inventory.
+    usage: /sellall
+  sellhistory:
+    description: View your sell history.
+    usage: /sellhistory [player] [page]
+  sellmulti:
+    description: View your sell multipliers.
+    usage: /sellmulti
+    aliases: [sellmultiplier]
+  sellprogress:
+    description: View your sell progress per category.
+    usage: /sellprogress
+  topsell:
+    description: Top sellers and sell statistics.
+    usage: /topsell [sellers|items|stats]
+    aliases: [sellstats]
+  centricxmc:
+    description: CentricXMC administration (reload, status, debug).
+    usage: /centricxmc <reload|status|debug>
+    aliases: [cxmc]
+
+permissions:
+  centricxmc.admin:
+    description: Every CentricXMC administrative permission.
+    default: op
+    children:
+      centricxmc.admin.reload: true
+      centricxmc.admin.status: true
+      centricxmc.admin.debug: true
+      centricxmc.economy.admin: true
+      centricxmc.shop.edit: true
+      centricxmc.spawn.set: true
+      centricxmc.spawn.build: true
+      centricxmc.sell.admin: true
+      centricxmc.sell.history.others: true
+  centricxmc.admin.reload:
+    description: Use /centricxmc reload.
+    default: op
+  centricxmc.admin.status:
+    description: Use /centricxmc status.
+    default: op
+  centricxmc.admin.debug:
+    description: Use /centricxmc debug.
+    default: op
+  centricxmc.economy.balance:
+    description: Use /balance and /money.
+    default: true
+  centricxmc.economy.balance.others:
+    description: View other players' balances.
+    default: true
+  centricxmc.economy.pay:
+    description: Use /pay.
+    default: true
+  centricxmc.economy.baltop:
+    description: Use /baltop.
+    default: true
+  centricxmc.economy.history:
+    description: View your own transaction history.
+    default: true
+  centricxmc.economy.admin:
+    description: /money give, take, set, stats and viewing other players' history.
+    default: op
+  centricxmc.shop.use:
+    description: Open the shop and buy/sell.
+    default: true
+  centricxmc.shop.edit:
+    description: Use /shopedit.
+    default: op
+  centricxmc.spawn.use:
+    description: Use /spawn.
+    default: true
+  centricxmc.spawn.set:
+    description: Use /setspawn.
+    default: op
+  centricxmc.spawn.build:
+    description: Build and break blocks in the protected spawn world.
+    default: op
+  centricxmc.worth.use:
+    description: Use /worth.
+    default: true
+  centricxmc.sell.use:
+    description: Use /sell.
+    default: true
+  centricxmc.sell.hand:
+    description: Use /sellhand.
+    default: true
+  centricxmc.sell.all:
+    description: Use /sellall.
+    default: true
+  centricxmc.sell.history:
+    description: View your own sell history.
+    default: true
+  centricxmc.sell.history.others:
+    description: View other players' sell history.
+    default: op
+  centricxmc.sell.multi:
+    description: Use /sellmulti.
+    default: true
+  centricxmc.sell.progress:
+    description: Use /sellprogress.
+    default: true
+  centricxmc.sell.top:
+    description: Use /topsell sellers.
+    default: true
+  centricxmc.sell.admin:
+    description: /topsell items and stats.
+    default: op
+  centricxmc.sell.multiplier.vip:
+    description: Sell multiplier rank (see sell.yml).
+    default: false
+  centricxmc.sell.multiplier.mvp:
+    description: Sell multiplier rank (see sell.yml).
+    default: false
+  centricxmc.sell.multiplier.pvp:
+    description: Sell multiplier rank (see sell.yml).
+    default: false
+  centricxmc.sell.multiplier.immortal:
+    description: Sell multiplier rank (see sell.yml).
+    default: false

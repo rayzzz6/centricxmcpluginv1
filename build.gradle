@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.centricxmc'
+version = project.property('pluginVersion')
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    // Paper API only. SQLite and MySQL JDBC drivers ship with Paper itself, so nothing is shaded.
+    compileOnly "io.papermc.paper:paper-api:${project.property('paperApiVersion')}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(Integer.parseInt(project.property('javaVersion')))
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = Integer.parseInt(project.property('javaVersion'))
+}
+
+processResources {
+    def props = [version: project.version]
+    inputs.properties props
+    filesMatching('plugin.yml') { expand props }
+}
+
+jar {
+    archiveBaseName = 'CentricXMC'
+    archiveVersion = project.version
+}
